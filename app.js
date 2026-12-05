@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from './vendor/OrbitControls.js';
-import { STRINGS, TOUR, EGGS, aboutHtml } from './texts.js';
+import { STRINGS, TOUR, EGGS, RESEARCHERS, aboutHtml } from './texts.js';
 
 /* Colours are read from the stylesheet, which takes them from design/tokens.css (the Q. styleguide). */
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -53,7 +53,7 @@ edges.forEach(e => { nodes[e.a].links.push({ other: e.b, n: e.n }); nodes[e.b].l
 nodes.forEach(n => n.links.sort((x, y) => y.n - x.n));
 
 if (new URLSearchParams(location.search).has('kiosk')) document.body.classList.add('kiosk');   // wall screen: every control within a child's reach
-const state = { lang: 'de', view: 'net', mix: 0, selected: null, site: null, hovered: null, tour: null, list: false, emph: null };   // site: index into the selected place's sites, once a visitor has gone to one
+const state = { lang: 'de', view: 'net', mix: 0, selected: null, site: null, hovered: null, tour: null, list: false, emph: null, person: null };   // site: index into the selected place's sites, once a visitor has gone to one
 
 // ── scene ──────────────────────────────────────────────────────────────────────────────────
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -657,8 +657,9 @@ function placePins(taken) {
     pin.el.hidden = !g;
     if (!g) return;
     const many = g.members.length > 1;
-    let named = false;
-    if (!many) {
+    const person = !many && state.person?.i === state.selected && state.person.k === k ? state.person : null;   // the researcher's building: always named, after the person
+    let named = !!person;
+    if (!many && !person) {
       if (!pin.w) { pin.w = pin.el.lastChild.offsetWidth; pin.h = pin.el.lastChild.offsetHeight; }
       const box = { x: g.x - pin.w / 2, y: g.y + 16, w: pin.w, h: pin.h };
       named = box.x >= 4 && box.x + box.w <= Math.min(W - 4, card.width && card.left > W / 2 ? card.left - 4 : W) && box.y + box.h <= (card.width && card.left < W / 2 ? card.top : H)
@@ -667,10 +668,11 @@ function placePins(taken) {
       if (named) taken.push(box);
     }
     pin.el.style.transform = `translate(${Math.round(g.x)}px,${Math.round(g.y)}px)`;
-    const now = `${g.members.length}|${named}|${k === state.site}`;
+    const now = `${g.members.length}|${named}|${k === state.site}|${person?.name}`;
     if (now === pin.state) return;   // the page is only touched when something changed
     pin.state = now;
-    pin.el.className = 'pin' + (many ? ' many' : '') + (named ? ' named' : '') + (k === state.site ? ' focus' : '');
+    pin.el.className = 'pin' + (many ? ' many' : '') + (named ? ' named' : '') + (k === state.site ? ' focus' : '') + (person ? ' person' : '');
+    pin.el.lastChild.textContent = person ? person.name : pin.s.short;
     pin.el.firstChild.textContent = many ? g.members.length : '';
     pin.el.setAttribute('aria-label', many ? fill(t('pinMany'), { n: g.members.length }) : pin.s.short);
   });
@@ -879,7 +881,7 @@ document.querySelector('.mark').addEventListener('click', () => {
 let opener = null;   // what had focus before a card opened, to hand it back on closing
 function select(i) {
   if (i === null && state.selected === null && !state.list) return;
-  state.selected = i; state.site = null; state.list = false;
+  state.selected = i; state.site = null; state.list = false; state.person = null;
   state.emph = i === null ? null : focusNode(i);
   controls.autoRotate = !still && i === null;
   const chosen = i === null ? [] : nodes[i].placed;
@@ -925,7 +927,7 @@ function renderPanel(takeFocus = false) {
       ${name !== n.id ? `<p class="also">${t('short')} ${esc(n.id)}</p>` : ''}
       ${n.members.length ? `<p class="also">${t('members')} ${esc(n.members.join(', '))}</p>` : ''}
       <p class="badge"><b>${num(n.count)}</b><span>${fill(t('heroUnit'), facts())}</span></p></div>
-      <div class="body">${sum ? `<h3>${t('topicsTitle')}</h3>
+      <div class="body">${state.person?.i === i ? personHtml(state.person) : ''}${sum ? `<h3>${t('topicsTitle')}</h3>
       <div class="mix">${mix.map(x => `<i style="flex:${x.v};background:${TOPIC_COLORS[x.d]}"></i>`).join('')}</div>
       <ul class="mix-key">${mix.map(x => `<li>${dot(TOPIC_COLORS[x.d])}<span>${t('topics')[x.d]}</span><span class="n">${Math.round(100 * x.v / sum)} %</span></li>`).join('')}</ul>` : ''}
       ${state.view === 'city' ? sites + partners : partners + sites}</div>`;
@@ -945,6 +947,57 @@ function renderPanel(takeFocus = false) {
   panel.querySelectorAll('[data-node]').forEach(b => { b.onclick = () => select(+b.dataset.node); });
   panel.querySelectorAll('[data-site]').forEach(b => { b.onclick = () => showSite(+b.dataset.site); });
 }
+
+function personHtml(p) {
+  const site = nodes[p.i].placed[p.k];
+  return `<div class="who"><p class="tag">${t('personTag')}</p><h3>${esc(p.name)}</h3><p>${esc(p[state.lang].field)}</p>
+    <p class="also">${esc(p[state.lang].unit)}<br>${esc(site.n.replace(/\s*\([^)]*\)$/, ''))}, ${esc(site.a)}</p></div>`;
+}
+
+/* A visitor holds a researcher's card to the station's reader. The map flies in by steps, Vienna,
+   the place, the building, each step once the one before has landed; a touch takes over at once. */
+const people = RESEARCHERS.map(p => {
+  const i = nodes.findIndex(n => n.id === p.node), k = i < 0 ? -1 : nodes[i].placed.findIndex(s => s.a === p.addr);
+  if (k < 0) console.warn(`${p.name}: no site "${p.addr}" of "${p.node}" on the map`);
+  return { ...p, i, k };
+}).filter(p => p.k >= 0);
+let visit = null;   // { steps, at }: what is still to come, and not before when
+function arrive(p) {
+  $('about').close(); $('egg').close(); toast(null);
+  if (state.tour !== null) showTour(null);
+  if (state.selected !== null || state.list) select(null);
+  setView('city');
+  visit = { at: 0, steps: [
+    () => { select(p.i); state.person = p; renderPanel(); },
+    () => showSite(p.k),
+  ] };
+}
+function walk(now) {
+  if (!visit || flight || mixing || now < visit.at) return;
+  visit.steps.shift()();
+  visit.at = now + 600;   // a moment to see where the step has landed
+  if (!visit.steps.length) visit = null;
+}
+for (const type of ['pointerdown', 'wheel']) addEventListener(type, () => { visit = null; }, { passive: true, capture: true });
+
+/* The reader works as a keyboard: it types a card's code within milliseconds and ends with Enter.
+   Keys that come slower are a person typing and are left alone. */
+const scan = { text: '', at: 0 };
+const code = v => v.toUpperCase().replace(/[^0-9A-Z]/g, '');
+addEventListener('keydown', e => {
+  const now = performance.now();
+  if (now - scan.at > 80) scan.text = '';
+  scan.at = now;
+  if (e.key.length === 1) { scan.text += e.key; return; }
+  if (e.key !== 'Enter' || code(scan.text).length < 4) return;
+  const typed = scan.text, c = code(typed);
+  scan.text = ''; e.preventDefault();
+  if (e.target instanceof HTMLInputElement && e.target.value.endsWith(typed)) {   // the code also landed in the search field
+    e.target.value = e.target.value.slice(0, -typed.length); e.target.dispatchEvent(new Event('input'));
+  }
+  const p = people.find(p => code(p.id) === c || p.tags.some(tag => code(tag) === c));
+  if (p) arrive(p); else { console.info('Unknown card, code:', c); toast(t('personUnknown'), 3000); }
+}, true);
 
 function showTour(step) {
   state.tour = step;
@@ -1075,7 +1128,7 @@ function resetIfIdle(now) {
     || camera.position.distanceTo(tmpA.set(...HOME.net.pos)) > 150;
   if (!touched || idle < IDLE_MS - WARN_MS) { if (warned) { warned = false; toast(null); } return; }
   if (idle < IDLE_MS) { warned = true; toast(fill(t('idleNote'), { s: Math.ceil((IDLE_MS - idle) / 1000) })); return; }
-  lastInput = now; warned = false; toast(null);
+  lastInput = now; warned = false; toast(null); visit = null;
   $('about').close(); $('egg').close();
   found.clear(); partyPending = false; showFound();
   document.body.classList.remove('used');
@@ -1108,6 +1161,7 @@ function frame(now) {
   lastFrame = now;
   if (mixing || !still || !placed || moving) { placeNodes(now); moveFlecks(now); placed = true; }
   if (partyUntil) sparkle(now);
+  walk(now);
   if (flight) fly(now);
   zoomStep(dt); moveLens(dt); rein();
   controls.autoRotateSpeed = (state.view === 'city' ? 0.3 : 0.5) * THREE.MathUtils.smoothstep(now - lastAct, 2500, 4500);
@@ -1130,3 +1184,4 @@ placeNodes(0);
 paint();
 applyTexts();
 requestAnimationFrame(frame);
+{ const asked = new URLSearchParams(location.search).get('person'), p = asked && people.find(p => p.id === asked); if (p) arrive(p); }

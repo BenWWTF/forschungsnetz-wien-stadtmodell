@@ -92,6 +92,7 @@ h1 { font-size: clamp(26px, 3.6vw, 48px); line-height: 1.02; }
 .pin span { position: absolute; top: 38px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 14px; font-weight: 500; text-shadow: 0 0 4px #000, 0 0 8px #000, 0 1px 2px #000; opacity: 0; transition: opacity .2s; pointer-events: none; }
 .pin.named span { opacity: 1; }
 .pin.focus span { font-size: 17px; font-weight: 600; }
+.pin.person span { top: 40px; padding: 4px 12px; border-radius: var(--q-radius-pill); background: var(--q-lime); color: var(--q-black); text-shadow: none; box-shadow: 0 2px 10px rgba(0, 0, 0, .6); }
 .pin:hover i, .pin:focus-visible i { border-color: var(--q-lime); }
 /* City, place, site: the way back up, and the arrows from site to site. */
 .crumbs { flex: 0 0 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: -8px; padding-left: calc(clamp(40px, 4.2vw, 56px) * 2 + 6px); font-weight: 600; }
@@ -171,6 +172,11 @@ body.busy .dock { display: none; }   /* a card is open: its own buttons lead on 
 .head.has-badge + .body { padding-top: 34px; }
 .head.has-badge + .body h3:first-child { max-width: calc(100% - 156px); margin-top: 0; }
 .panel h3 { font-size: 18px; font-weight: 600; margin: 24px 0 10px; }
+/* a researcher's card was read at the station: who works in this building */
+.who { margin-top: 26px; padding: 14px 16px 16px; border: 2px solid var(--q-lime); border-radius: var(--q-radius-card); }
+.panel .who h3 { font: 600 24px/1.1 var(--q-font-headline); color: var(--q-lime); margin: 10px 0 6px; max-width: none; }
+.who p:not(.tag) { font-size: 16px; line-height: 1.35; }
+.who .also { margin-top: 8px; opacity: .8; font-size: 14px; }
 .note { font: 400 16px/1.4 var(--q-font-copy); margin-top: 8px; }
 .note b { font-weight: 700; }
 .note.lead { margin: 0 0 10px; }

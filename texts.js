@@ -33,6 +33,7 @@ export const STRINGS = {
     partnersNote: 'Die Zahl zeigt die gemeinsamen Veröffentlichungen. Insgesamt hat dieser Ort {n} Partner im Netz.',
     listTitle: 'Alle {places} Forschungsorte', listNote: 'Geordnet nach der Zahl der Veröffentlichungen seit {since}.',
     noWebgl: 'Dieses Gerät kann die 3D-Ansicht leider nicht darstellen.',
+    personTag: 'Hier arbeitet', personUnknown: 'Diese Karte kenne ich noch nicht.',
   },
   en: {
     docTitle: 'Who does research with whom in Vienna? A network in 3D',
@@ -66,12 +67,33 @@ export const STRINGS = {
     partnersNote: 'The number counts joint publications. This place has {n} partners in the network.',
     listTitle: 'All {places} research places', listNote: 'Ordered by the number of publications since {since}.',
     noWebgl: 'Sorry, this device cannot show the 3D view.',
+    personTag: 'Works here', personUnknown: 'I don’t know this card yet.',
   },
 };
 
 /* Easter eggs: a small object next to a sphere, visible once a visitor comes close. Every card
    tells one true story. Stage 2 appears when all of stage 1 is found, stage 3 after that. `keys` are words that reveal the egg when typed into the search. */
 const svg = body => `<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
+/* The digital researchers who walk through the museum with the visitors. A visitor's NFC card names one
+   of them: the city map then flies to the building where that person works. `node` is the place as it
+   is named in the data, `addr` one of its sites (build/sites.json), `tags` the codes the station's
+   reader types for that person's cards (scan a card, read the code from the console, add it here);
+   the `id` itself works as a code too, and as ?person=<id> in the address. */
+export const RESEARCHERS = [
+  { id: 'echterhoelter', name: 'Anna Echterhölter', node: 'Universität Wien', addr: 'Universitätsring 1, 1010 Wien', tags: [],
+    source: 'https://history.univie.ac.at/en/about-us/staff/academic-staff/anna-echterhoelter',
+    de: { field: 'Geschichte der Wissenschaften', unit: 'Institut für Geschichte' },
+    en: { field: 'History of science', unit: 'Department of History' } },
+  { id: 'scheu', name: 'Andreas Scheu', node: 'OeAW', addr: 'Bäckerstraße 13, 1010 Wien', tags: [],
+    source: 'https://www.oeaw.ac.at/cmc/the-institute/staff/andreas-scheu',
+    de: { field: 'Wissenschaftskommunikation und Wissenschaftsjournalismus', unit: 'Institut für vergleichende Medien- und Kommunikationsforschung (CMC)' },
+    en: { field: 'Science communication and science journalism', unit: 'Institute for Comparative Media and Communication Studies (CMC)' } },
+  { id: 'roepke', name: 'René Röpke', node: 'TU Wien', addr: 'Favoritenstraße 9-11, 1040 Wien', tags: [],
+    source: 'https://lted.se.tuwien.ac.at/index.php/team/roepke/',
+    de: { field: 'Lerntechnologien und Informatik in der Schule', unit: 'Fakultät für Informatik' },
+    en: { field: 'Learning technologies and computer science in schools', unit: 'Faculty of Informatics' } },
+];
+
 export const EGGS = [
   { id: 'scissors', stage: 1, node: 'Vienna BioCenter', keys: ['schere', 'crispr', 'scissors', 'charpentier', 'gen'],
     icon: svg('<circle cx="13" cy="41" r="5"/><circle cx="35" cy="41" r="5"/><path d="M16 37 31 20M32 37 17 20"/><g stroke-width="1.7"><path d="M3 4c7 0 7 11 14 11S24 4 31 4s7 11 14 11"/><path d="M3 15c7 0 7-11 14-11s7 11 14 11S38 4 45 4"/><path d="M7.5 6.5v6M12.5 6.5v6M35.5 6.5v6M40.5 6.5v6"/></g>'),
