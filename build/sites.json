@@ -1912,5 +1912,65 @@
    }
   ],
   "notes": "Single site."
+ },
+ "ZSI": {
+  "sites": [
+   {
+    "name": "Zentrum für Soziale Innovation",
+    "addr": "Linke Wienzeile 246, 1150 Wien",
+    "main": true,
+    "source": null,
+    "verified": "secondary"
+   }
+  ],
+  "notes": "Single main site, added 2026-12-15 from build/institutions.json; not checked against the institution's own page."
+ },
+ "AIHTA": {
+  "sites": [
+   {
+    "name": "Austrian Institute for Health Technology Assessment",
+    "addr": "Garnisongasse 7, 1090 Wien",
+    "main": true,
+    "source": null,
+    "verified": "secondary"
+   }
+  ],
+  "notes": "Single main site, added 2026-12-15 from build/institutions.json; not checked against the institution's own page."
+ },
+ "Österreichische Nationalbibliothek": {
+  "sites": [
+   {
+    "name": "Österreichische Nationalbibliothek",
+    "addr": "Josefsplatz 1, 1010 Wien",
+    "main": true,
+    "source": null,
+    "verified": "secondary"
+   }
+  ],
+  "notes": "Single main site, added 2026-12-15 from build/institutions.json; not checked against the institution's own page."
+ },
+ "OeNB": {
+  "sites": [
+   {
+    "name": "Oesterreichische Nationalbank",
+    "addr": "Otto-Wagner-Platz 3, 1090 Wien",
+    "main": true,
+    "source": null,
+    "verified": "secondary"
+   }
+  ],
+  "notes": "Single main site, added 2026-12-15 from build/institutions.json; not checked against the institution's own page."
+ },
+ "Diplomatische Akademie Wien": {
+  "sites": [
+   {
+    "name": "Diplomatische Akademie Wien",
+    "addr": "Favoritenstraße 15a, 1040 Wien",
+    "main": true,
+    "source": null,
+    "verified": "secondary"
+   }
+  ],
+  "notes": "Single main site, added 2026-12-15 from build/institutions.json; not checked against the institution's own page."
  }
 }

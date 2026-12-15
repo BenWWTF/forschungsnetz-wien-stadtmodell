@@ -1663,5 +1663,35 @@
   "lon": 16.323854,
   "by": "nominatim",
   "found": "12, Martinstraße, Katastralgemeinde Klosterneuburg, Klosterneuburg, Bezirk Tulln, Niederösterreich, 3400, Österreich"
+ },
+ "Linke Wienzeile 246, 1150 Wien": {
+  "lat": 48.18415981799992,
+  "lon": 16.33119498640488,
+  "by": "wien",
+  "found": "Linke Wienzeile 246"
+ },
+ "Garnisongasse 7, 1090 Wien": {
+  "lat": 48.2159842519827,
+  "lon": 16.35660770910103,
+  "by": "wien",
+  "found": "Garnisongasse 7"
+ },
+ "Josefsplatz 1, 1010 Wien": {
+  "lat": 48.20569551067269,
+  "lon": 16.36658954071754,
+  "by": "wien",
+  "found": "Josefsplatz 1 Verwaltertrakt"
+ },
+ "Otto-Wagner-Platz 3, 1090 Wien": {
+  "lat": 48.216156742472506,
+  "lon": 16.354472228220356,
+  "by": "wien",
+  "found": "Otto-Wagner-Platz 3"
+ },
+ "Favoritenstraße 15a, 1040 Wien": {
+  "lat": 48.1942440872806,
+  "lon": 16.370355293904122,
+  "by": "wien",
+  "found": "Favoritenstraße 15A Diplom. Akademie"
  }
 }

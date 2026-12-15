@@ -46,5 +46,10 @@
   "Fraunhofer Austria": {"name": "Fraunhofer Austria Research", "en": "Fraunhofer Austria Research", "type": "inst", "addr": "Theresianumgasse 7, 1040 Wien"},
   "FHWien der WKW": {"name": "FHWien der WKW", "en": "FHWien der WKW University of Applied Sciences", "type": "fh", "addr": "Währinger Gürtel 97, 1180 Wien"},
   "Angewandte Wien": {"name": "Universität für angewandte Kunst Wien", "en": "University of Applied Arts Vienna", "type": "uni", "addr": "Oskar-Kokoschka-Platz 2, 1010 Wien"},
-  "VRVis": {"name": "VRVis Zentrum für Virtual Reality und Visualisierung", "en": "VRVis Center for Virtual Reality and Visualization", "type": "inst", "addr": "Donau-City-Straße 11, 1220 Wien"}
+  "VRVis": {"name": "VRVis Zentrum für Virtual Reality und Visualisierung", "en": "VRVis Center for Virtual Reality and Visualization", "type": "inst", "addr": "Donau-City-Straße 11, 1220 Wien"},
+  "ZSI": {"name": "Zentrum für Soziale Innovation", "en": "Centre for Social Innovation", "type": "inst", "addr": "Linke Wienzeile 246, 1150 Wien"},
+  "AIHTA": {"name": "Austrian Institute for Health Technology Assessment", "en": "Austrian Institute for Health Technology Assessment", "type": "inst", "addr": "Garnisongasse 7, 1090 Wien"},
+  "Österreichische Nationalbibliothek": {"name": "Österreichische Nationalbibliothek", "en": "Austrian National Library", "type": "museum", "addr": "Josefsplatz 1, 1010 Wien"},
+  "OeNB": {"name": "Oesterreichische Nationalbank", "en": "Oesterreichische Nationalbank (Austrian Central Bank)", "type": "amt", "addr": "Otto-Wagner-Platz 3, 1090 Wien"},
+  "Diplomatische Akademie Wien": {"name": "Diplomatische Akademie Wien", "en": "Diplomatic Academy of Vienna", "type": "fh", "addr": "Favoritenstraße 15a, 1040 Wien"}
 }

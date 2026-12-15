@@ -422,5 +422,51 @@
   "lon": 16.411618,
   "by_name": null,
   "delta_m": null
+ },
+ "ZSI": {
+  "lat": 48.1841681,
+  "lon": 16.3310434,
+  "by_name": {
+   "lat": 48.1841681,
+   "lon": 16.3310434,
+   "display": "Zentrum für soziale Innovation, 246, Linke Wienzeile, Neu-Gaudenzdorf, Katastralgemeinde Sechshaus, Rudolfsheim-Fünfhaus, Wien, 1150, Österreich"
+  },
+  "delta_m": 0
+ },
+ "AIHTA": {
+  "lat": 48.2161877,
+  "lon": 16.3565325,
+  "by_name": null,
+  "delta_m": null
+ },
+ "Österreichische Nationalbibliothek": {
+  "lat": 48.2057708,
+  "lon": 16.3658015,
+  "by_name": {
+   "lat": 48.205376,
+   "lon": 16.3652818,
+   "display": "Österreichische Nationalbibliothek, Heldenplatz, Regierungsviertel, Katastralgemeinde Innere Stadt, Innere Stadt, Wien, 1010, Österreich"
+  },
+  "delta_m": 58
+ },
+ "OeNB": {
+  "lat": 48.216234,
+  "lon": 16.3546147,
+  "by_name": {
+   "lat": 48.2163233,
+   "lon": 16.3544194,
+   "display": "Österreichische Nationalbank, Otto-Wagner-Platz, Alservorstadt, Katastralgemeinde Alsergrund, Alsergrund, Wien, 1090, Österreich"
+  },
+  "delta_m": 18
+ },
+ "Diplomatische Akademie Wien": {
+  "lat": 48.1943583,
+  "lon": 16.3707014,
+  "by_name": {
+   "lat": 48.1943583,
+   "lon": 16.3707014,
+   "display": "Diplomatische Akademie Wien, 15a, Favoritenstraße, Freihausviertel, Wieden, Wien, 1040, Österreich"
+  },
+  "delta_m": 0
  }
 }
