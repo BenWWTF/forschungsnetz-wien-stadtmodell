@@ -468,5 +468,15 @@
    "display": "Diplomatische Akademie Wien, 15a, Favoritenstraße, Freihausviertel, Wieden, Wien, 1040, Österreich"
   },
   "delta_m": 0
+ },
+ "AUVA": {
+  "lat": 48.1727418,
+  "lon": 16.3439434,
+  "by_name": {
+   "lat": 48.1727418,
+   "lon": 16.3439434,
+   "display": "Unfallkrankenhaus Meidling, 37-39, Kundratstraße, Katastralgemeinde Meidling, Meidling, Wien, 1120, Österreich"
+  },
+  "delta_m": 0
  }
 }

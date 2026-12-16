@@ -51,5 +51,6 @@
   "AIHTA": {"name": "Austrian Institute for Health Technology Assessment", "en": "Austrian Institute for Health Technology Assessment", "type": "inst", "addr": "Garnisongasse 7, 1090 Wien"},
   "Österreichische Nationalbibliothek": {"name": "Österreichische Nationalbibliothek", "en": "Austrian National Library", "type": "museum", "addr": "Josefsplatz 1, 1010 Wien"},
   "OeNB": {"name": "Oesterreichische Nationalbank", "en": "Oesterreichische Nationalbank (Austrian Central Bank)", "type": "amt", "addr": "Otto-Wagner-Platz 3, 1090 Wien"},
-  "Diplomatische Akademie Wien": {"name": "Diplomatische Akademie Wien", "en": "Diplomatic Academy of Vienna", "type": "fh", "addr": "Favoritenstraße 15a, 1040 Wien"}
+  "Diplomatische Akademie Wien": {"name": "Diplomatische Akademie Wien", "en": "Diplomatic Academy of Vienna", "type": "fh", "addr": "Favoritenstraße 15a, 1040 Wien"},
+  "AUVA": {"name": "AUVA Unfallkrankenhaus Meidling", "en": "AUVA Trauma Hospital Meidling", "type": "klinik", "addr": "Kundratstraße 37, 1120 Wien"}
 }

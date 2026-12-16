@@ -1693,5 +1693,11 @@
   "lon": 16.370355293904122,
   "by": "wien",
   "found": "Favoritenstraße 15A Diplom. Akademie"
+ },
+ "Kundratstraße 37-39, 1120 Wien": {
+  "lat": 48.17296042666428,
+  "lon": 16.34404807258086,
+  "by": "wien",
+  "found": "Kundratstraße 37-39"
  }
 }

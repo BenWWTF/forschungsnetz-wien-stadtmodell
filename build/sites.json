@@ -1972,5 +1972,17 @@
    }
   ],
   "notes": "Single main site, added 2026-12-15 from build/institutions.json; not checked against the institution's own page."
+ },
+ "AUVA": {
+  "sites": [
+   {
+    "name": "AUVA Unfallkrankenhaus Meidling",
+    "addr": "Kundratstraße 37-39, 1120 Wien",
+    "main": true,
+    "source": null,
+    "verified": "secondary"
+   }
+  ],
+  "notes": "Single main site, added 2026-12-16 (the Radar lists UKH Meidling as AUVA's member); address matched by Nominatim name lookup, not checked against auva.at."
  }
 }
